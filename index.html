@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="GROWBIZ — Growth Partner untuk brand e-commerce Indonesia. Scale melalui Ads, Creative & Strategy berbasis data.">
+<meta property="og:title" content="GROWBIZ · Growth Partner Agency">
+<meta property="og:description" content="Grow your business to the next stage.">
+<meta property="og:type" content="website">
+<title>GROWBIZ · Growth Partner Agency</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 36px 16px 64px;
+}
+
+.page {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Fade-in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page > * { animation: fadeUp 0.6s ease both; }
+.page > *:nth-child(1) { animation-delay: 0.05s; }
+.page > *:nth-child(2) { animation-delay: 0.12s; }
+.page > *:nth-child(3) { animation-delay: 0.20s; }
+.page > *:nth-child(4) { animation-delay: 0.28s; }
+.page > *:nth-child(5) { animation-delay: 0.34s; }
+.page > *:nth-child(6) { animation-delay: 0.40s; }
+.page > *:nth-child(7) { animation-delay: 0.46s; }
+.page > *:nth-child(8) { animation-delay: 0.52s; }
+
+/* Ripple */
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.2; }
+  to   { transform: scale(4.5); opacity: 0; }
+}
+
+.ripple-container {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ripple-circle {
+  position: absolute;
+  width: 80px; height: 80px;
+  margin-left: -40px; margin-top: -40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  animation: ripple 0.6s ease-out forwards;
+}
+
+/* Top line */
+.top-line {
+  width: 2px; height: 48px;
+  background: linear-gradient(to bottom, transparent, #00000035);
+  margin-bottom: 24px;
+}
+
+/* Logo */
+.logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-box {
+  position: relative;
+  padding: 10px 22px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: #f5f5f5;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06), inset 0 1px 0 #fff;
+}
+
+.logo-box::before {
+  content: '';
+  position: absolute;
+  inset: -3px; border-radius: 13px;
+  border: 1px solid #00000006;
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  letter-spacing: 4px;
+  background: linear-gradient(120deg, #111 30%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+}
+
+.logo-sub {
+  margin-top: 6px;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2.5px;
+  color: #999;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Social icons */
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.social-icon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e8e8e8;
+  background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s;
+}
+
+.social-icon:active { transform: scale(0.92); }
+
+@media (hover: hover) {
+  .social-icon:hover {
+    background: #efefef;
+    border-color: #d5d5d5;
+    transform: translateY(-1px);
+  }
+}
+
+.footer-area {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Hero */
+.hero {
+  margin-top: 24px;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.headline {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(13px, 3.2vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, #111111 0%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+.tagline {
+  margin-top: 12px;
+  font-size: clamp(13px, 3.5vw, 14px);
+  color: #888;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+/* Marquee */
+.marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 22px;
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.pill {
+  padding: 5px 13px;
+  border-radius: 100px;
+  border: 1px solid #00000010;
+  background: #f5f5f5;
+  font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.6px;
+  color: #777;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0 5px;
+  flex-shrink: 0;
+}
+
+.rule {
+  width: 1px; height: 28px;
+  background: linear-gradient(to bottom, #00000015, transparent);
+  margin: 20px 0;
+}
+
+/* Cards */
+.links {
+  width: 100%;
+  display: flex; flex-direction: column;
+  gap: 10px;
+}
+
+.link-btn {
+  display: flex; align-items: center;
+  width: 100%;
+  padding: 22px 20px;
+  border-radius: 14px;
+  border: 1px solid #00000010;
+  background: #111111;
+  color: #f0ede8;
+  text-decoration: none;
+  gap: 14px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+
+.link-btn:active { transform: scale(0.985); }
+
+@media (hover: hover) {
+  .link-btn:hover {
+    background: #1a1a1a;
+    border-color: #00000020;
+    transform: translateY(-1px);
+  }
+}
+
+.link-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  background: #1d1d1d;
+  border: 1px solid #ffffff08;
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link-icon-emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.link-icon-label {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #444;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.link-copy {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.link-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13.5px; font-weight: 700;
+  color: #f0ede8;
+  display: block;
+  line-height: 1.3;
+}
+
+.link-sub {
+  font-size: 11.5px;
+  color: #666;
+  display: block;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.arrow {
+  font-size: 18px;
+  color: #555;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Trusted badge */
+.trusted-badge {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid #00000010;
+  background: #f7f7f7;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(45,122,79,0.4); }
+  50%       { opacity: 0.4; box-shadow: 0 0 0 4px rgba(45,122,79,0); }
+}
+
+.trusted-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #2d7a4f;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.trusted-text {
+  font-size: 11px;
+  color: #555;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Footer */
+.footer {
+  font-size: 10.5px;
+  color: #bbb;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+</style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1549369696362319');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1549369696362319&ev=PageView&noscript=1"
+/></noscript>
+</head>
+
+<body>
+<div class="page">
+
+  <div class="top-line"></div>
+
+  <!-- Logo -->
+  <div class="logo-wrap">
+    <div class="logo-box">
+      <div class="logo-text">GROWBIZ</div>
+    </div>
+    <div class="logo-sub">Growth Partner Agency · 🇮🇩</div>
+    <div class="trusted-badge">
+      <div class="trusted-dot"></div>
+      <span class="trusted-text">Trusted by brands with revenue up to 10 Miliar+/month</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="tagline">Growth partner untuk brand e-commerce Indonesia.<br>Scale melalui Ads, Creative & Strategy berbasis data.</p>
+    <div class="headline">Grow Your Business to the Next Stage.</div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="pill">✦ Guaranteed Result</span>
+      <span class="pill">Avg ROAS 10–30x</span>
+      <span class="pill">Limited Clients</span>
+      <span class="pill">Min. Omset 100Jt</span>
+      <span class="pill">Grow Business 5–10x</span>
+      <span class="pill">Omset Klien up to 1–10M/bulan</span>
+      <span class="pill">✦ Guaranteed Result</span>
+      <span class="pill">Avg ROAS 10–30x</span>
+      <span class="pill">Limited Clients</span>
+      <span class="pill">Min. Omset 100Jt</span>
+      <span class="pill">Grow Business 5–10x</span>
+      <span class="pill">Omset Klien up to 1–10M/bulan</span>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- Links -->
+  <div class="links">
+
+    <!-- 1. Konsultasi -->
+    <a href="https://wa.link/nbzdoh" class="link-btn" target="_blank" rel="noopener noreferrer">
+      <div class="ripple-container"></div>
+      <div class="link-icon"><span class="link-icon-emoji">💬</span><span class="link-icon-label">chat</span></div>
+      <div class="link-copy">
+        <span class="link-label">Konsultasi 1:1 — Gratis</span>
+        <span class="link-sub">45 menit · Brand Owner only!</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <!-- 2. Service -->
+    <a href="https://agency.growbiz.id/" class="link-btn" target="_blank" rel="noopener noreferrer">
+      <div class="ripple-container"></div>
+      <div class="link-icon"><span class="link-icon-emoji">⚡</span><span class="link-icon-label">grow</span></div>
+      <div class="link-copy">
+        <span class="link-label">Grow with Us 5–10x</span>
+        <span class="link-sub">Work with Growbiz Agency</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+
+  <div class="footer-area">
+    <div class="social-row">
+      <a href="https://www.instagram.com/growbiz.id" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <div class="ripple-container"></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#bbb" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/628212234510" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <div class="ripple-container"></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#bbb" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+    <p class="footer">GROWBIZ · Growth Partner Agency · Indonesia</p>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.link-btn, .social-icon').forEach(el => {
+    el.addEventListener('pointerdown', function(e) {
+      const container = this.querySelector('.ripple-container');
+      if (!container) return;
+
+      const rect = this.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const circle = document.createElement('div');
+      circle.className = 'ripple-circle';
+      circle.style.left = x + 'px';
+      circle.style.top  = y + 'px';
+      container.appendChild(circle);
+
+      circle.addEventListener('animationend', () => circle.remove());
+    });
+  });
+</script>
+</body>
+</html>
